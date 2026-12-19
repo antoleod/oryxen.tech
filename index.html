@@ -73,6 +73,7 @@
 
   <!-- ── Stylesheets ── -->
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/work.css">
   <link rel="stylesheet" href="css/perf.css">
 
   <!-- ── JS theme bootstrap (no FOUC) ── -->
@@ -265,6 +266,7 @@
         <li><a href="#about" class="nav__link" data-nav>About</a></li>
         <li><a href="#process" class="nav__link" data-nav>Process</a></li>
         <li><a href="#products" class="nav__link" data-nav>Products</a></li>
+        <li><a href="#work" class="nav__link" data-nav>Work</a></li>
         <li><a href="#stack" class="nav__link" data-nav>Stack</a></li>
         <li><a href="#contact" class="nav__link" data-nav>Contact</a></li>
       </ul>
@@ -383,6 +385,19 @@
             </svg>
           </span>
           <span class="nav__link-text">Products</span>
+          <span class="nav__link-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a href="#work" class="nav__link" data-nav>
+          <span class="nav__link-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2" width="12" height="20" rx="2" />
+              <line x1="11" y1="18" x2="13" y2="18" />
+            </svg>
+          </span>
+          <span class="nav__link-text">Work</span>
           <span class="nav__link-arrow" aria-hidden="true">→</span>
         </a>
       </li>
@@ -640,10 +655,11 @@
         </div>
 
         <div class="products__filter" role="tablist" aria-label="Filter products">
-          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All <span>7</span></button>
+          <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">All <span>8</span></button>
           <button class="filter-tab" data-filter="dev" role="tab" aria-selected="false">Dev Tools <span>3</span></button>
           <button class="filter-tab" data-filter="privacy" role="tab" aria-selected="false">Privacy &amp; Security <span>1</span></button>
           <button class="filter-tab" data-filter="app" role="tab" aria-selected="false">Apps &amp; Games <span>3</span></button>
+          <button class="filter-tab" data-filter="design" role="tab" aria-selected="false">Design <span>1</span></button>
         </div>
 
         <div class="carousel" id="products-carousel" role="region" aria-label="Products carousel">
@@ -659,6 +675,46 @@
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
           <div class="carousel__dots" id="carousel-dots" role="group" aria-label="Product carousel indicators"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SELECTED WORK ── -->
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section__header" data-reveal>
+          <p class="section__eyebrow">Selected Work</p>
+          <h2 class="section__title">From our <span class="gradient-text">design studio</span>.</h2>
+          <p class="section__subtitle">Original icon and theme collections for Android, Samsung and Huawei phones.</p>
+        </div>
+
+        <div class="work__panels" data-reveal>
+          <a class="work__panel work__panel--telar" href="themes/#telar">
+            <div class="work__text">
+              <h3 class="work__name">Telar</h3>
+              <p class="work__desc">Icons woven like small pieces of cloth.</p>
+            </div>
+            <div class="work__shot"><img src="themes/img/telar/inicio.webp" alt="Telar home screen with its icons" width="720" height="1560" loading="lazy"></div>
+          </a>
+          <a class="work__panel work__panel--calado" href="themes/#calado">
+            <div class="work__text">
+              <h3 class="work__name">Calado</h3>
+              <p class="work__desc">Layers of cut paper with real openings.</p>
+            </div>
+            <div class="work__shot"><img src="themes/img/calado/inicio.webp" alt="Calado home screen with its icons" width="720" height="1560" loading="lazy"></div>
+          </a>
+          <a class="work__panel work__panel--chicha" href="themes/#chicha">
+            <div class="work__text">
+              <h3 class="work__name">Chicha</h3>
+              <p class="work__desc">Neon inks from Peruvian posters.</p>
+            </div>
+            <div class="work__shot"><img src="themes/img/chicha/inicio.webp" alt="Chicha home screen with its icons" width="720" height="1560" loading="lazy"></div>
+          </a>
+        </div>
+
+        <div class="work__foot">
+          <p class="work__note">Each collection has 8 icons and 6 screens. They are design previews, so there is nothing to download yet.</p>
+          <a href="themes/" class="btn btn--primary" id="work-themes">Explore the collections</a>
         </div>
       </div>
     </section>
@@ -819,6 +875,7 @@
             <li><a href="https://oryxen.cloud/pulse" target="_blank" rel="noopener noreferrer" class="footer__link" id="footer-pulse">Pulse</a></li>
             <li><a href="https://oryxen.cloud/bot/" target="_blank" rel="noopener noreferrer" class="footer__link" id="footer-bot">Bot</a></li>
             <li><a href="https://oryxen.cloud/lenaland" target="_blank" rel="noopener noreferrer" class="footer__link" id="footer-lenaland">LénaLand</a></li>
+            <li><a href="https://oryxen.cloud/themes/" target="_blank" rel="noopener noreferrer" class="footer__link" id="footer-themes">Themes</a></li>
           </ul>
         </div>
 

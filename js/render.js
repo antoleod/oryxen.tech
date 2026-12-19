@@ -99,6 +99,7 @@
     if (filter === 'dev') return id === 'mykit' || id === 'pilot' || id === 'bot';
     if (filter === 'privacy') return id === 'wash';
     if (filter === 'app') return id === 'flowlyne' || id === 'pulse' || id === 'lenaland';
+    if (filter === 'design') return id === 'themes';
     return true;
   }
 

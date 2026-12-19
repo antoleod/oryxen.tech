@@ -74,6 +74,17 @@
       "tags": ["Kids", "Interactive", "JavaScript", "PWA"],
       "url": "https://oryxen.cloud/lenaland",
       "ariaLabel": "Visit LénaLand — Kids Interactive World"
+    },
+    {
+      "id": "themes",
+      "status": "Preview",
+      "icon": "🎨",
+      "iconImg": "https://oryxen.cloud/themes/img/chicha/icon-telefono.webp",
+      "title": "Themes",
+      "description": "Three original icon and theme collections for Android, Samsung and Huawei phones. Try them on an interactive phone.",
+      "tags": ["Design", "Icons", "Android", "Themes"],
+      "url": "https://oryxen.cloud/themes/",
+      "ariaLabel": "Visit Themes — icon and theme collections"
     }
   ]
 }
