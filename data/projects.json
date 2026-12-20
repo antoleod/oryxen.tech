@@ -59,10 +59,10 @@
       "status": "Live",
       "icon": "🤖",
       "title": "Bot",
-      "description": "ServiceNow bookmarklet builder. Unlock, copy, and install intelligent browser bots that supercharge your ServiceNow workflows.",
+      "description": "An assistant inside ServiceNow. It drafts emails, writes work notes, sets reminders and fills PDF forms from the open ticket.",
       "tags": ["ServiceNow", "Automation", "Bookmarklet", "JavaScript"],
       "url": "https://oryxen.cloud/bot/",
-      "ariaLabel": "Visit Bot — ServiceNow Bot Builder"
+      "ariaLabel": "Visit Bot — ServiceNow assistant"
     },
     {
       "id": "lenaland",
