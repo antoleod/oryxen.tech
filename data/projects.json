@@ -4,82 +4,84 @@
       "id": "mykit",
       "status": "Live",
       "icon": "🧰",
-      "iconImg": "https://oryxen.cloud/mykit/favicon.ico",
+      "iconImg": "mykit/icon-192.png",
       "title": "MyKit",
-      "description": "Your personal developer toolkit. Snippets, shortcuts, and utilities — always at hand, always offline-ready.",
-      "tags": ["Developer Tools", "PWA", "Offline-first", "JavaScript"],
+      "description": "One private workspace to capture, organise, learn and share. You can try it as a guest.",
+      "tags": ["Workspace", "PWA"],
       "url": "https://oryxen.cloud/mykit/",
-      "ariaLabel": "Visit MyKit — Developer Toolkit"
+      "ariaLabel": "Open MyKit, a personal workspace"
     },
     {
       "id": "wash",
       "status": "Live",
       "icon": "🧹",
       "title": "Wash",
-      "description": "La Lavadora de Datos — detect and mask PII & PCI data with reversible tokens. Sanitize sensitive text locally before sharing it with AI, then restore the originals.",
-      "tags": ["Privacy", "DLP", "Data Sanitizer", "JavaScript"],
+      "description": "Hides names, emails and card numbers before you paste text into an AI, then restores them afterwards. Nothing leaves your browser.",
+      "tags": ["Privacy", "AI", "Offline"],
       "url": "https://oryxen.cloud/wash/",
-      "ariaLabel": "Visit Wash — Data Sanitizer"
+      "ariaLabel": "Open Wash, the data washer",
+      "iconImg": "wash/src/assets/favicon.svg"
     },
     {
       "id": "pilot",
       "status": "Live",
       "icon": "✈️",
-      "iconImg": "https://oryxen.cloud/pilot/favicon.ico",
+      "iconImg": "pilot/icon-192.png",
       "title": "Pilot",
-      "description": "MergePilot — streamline your Git merge and review workflow. Navigate branches, resolve conflicts, and land changes with confidence.",
-      "tags": ["Git", "Developer Tools", "Workflow", "JavaScript"],
+      "description": "Compares and merges spreadsheets. It finds added, changed and duplicate rows, then exports an Excel file.",
+      "tags": ["Spreadsheets", "Excel", "Offline"],
       "url": "https://oryxen.cloud/pilot/",
-      "ariaLabel": "Visit Pilot — Git Merge Tool"
+      "ariaLabel": "Open Pilot, the spreadsheet merger"
     },
     {
       "id": "flowlyne",
       "status": "Live",
       "icon": "🎮",
-      "iconImg": "https://oryxen.cloud/Flowlyne/favicon.ico",
+      "iconImg": "Flowlyne/apple-touch-icon.png",
       "title": "Flowlyne",
-      "description": "A fun, all-ages game playable in the browser. Jump in solo or with friends — no installs, no accounts, just play.",
-      "tags": ["Game", "All Ages", "Interactive", "JavaScript"],
+      "description": "A puzzle game where you connect the colours and fill the board, with 120 levels, a daily challenge and duels.",
+      "tags": ["Game", "Puzzle", "Offline"],
       "url": "https://oryxen.cloud/Flowlyne/",
-      "ariaLabel": "Visit Flowlyne — All-Ages Browser Game"
+      "ariaLabel": "Play Flowlyne, the colour puzzle"
     },
     {
       "id": "pulse",
       "status": "Live",
       "icon": "🎵",
-      "iconImg": "https://oryxen.cloud/pulse/favicon.ico",
+      "iconImg": "pulse/icons/icon-192.png",
       "title": "Pulse",
-      "description": "A clean, offline-ready music player for the web. Queue your tracks, control playback, and enjoy your music without distractions.",
-      "tags": ["Music", "Player", "PWA", "JavaScript"],
+      "description": "A music player organised by mood and tempo, from sleep to gym.",
+      "tags": ["Music", "PWA"],
       "url": "https://oryxen.cloud/pulse",
-      "ariaLabel": "Visit Pulse — Music Player"
+      "ariaLabel": "Open Pulse, the music player"
     },
     {
       "id": "bot",
-      "status": "Live",
+      "status": "By request",
       "icon": "🤖",
       "title": "Bot",
       "description": "An assistant inside ServiceNow. It drafts emails, writes work notes, sets reminders and fills PDF forms from the open ticket.",
       "tags": ["ServiceNow", "Automation", "Bookmarklet", "JavaScript"],
       "url": "https://oryxen.cloud/bot/",
-      "ariaLabel": "Visit Bot — ServiceNow assistant"
+      "ariaLabel": "Visit Bot — ServiceNow assistant",
+      "iconImg": "assets/products/bot.svg"
     },
     {
       "id": "lenaland",
       "status": "Live",
       "icon": "🌈",
-      "iconImg": "https://oryxen.cloud/lenaland/favicon.ico",
+      "iconImg": "lenaland/assets/iconos/icon-192.png",
       "title": "LénaLand",
-      "description": "An enchanted world where kids explore, discover and play. A full creative universe built around Léna's adventures.",
-      "tags": ["Kids", "Interactive", "JavaScript", "PWA"],
+      "description": "A learning world for primary school children, with lessons, quizzes and mini-games in four languages.",
+      "tags": ["Kids", "Learning", "PWA"],
       "url": "https://oryxen.cloud/lenaland",
-      "ariaLabel": "Visit LénaLand — Kids Interactive World"
+      "ariaLabel": "Open LénaLand, the learning world for children"
     },
     {
       "id": "themes",
       "status": "Preview",
       "icon": "🎨",
-      "iconImg": "https://oryxen.cloud/themes/img/chicha/icon-telefono.webp",
+      "iconImg": "themes/img/chicha/icon-telefono.webp",
       "title": "Themes",
       "description": "Three original icon and theme collections for Android, Samsung and Huawei phones. Try them on an interactive phone.",
       "tags": ["Design", "Icons", "Android", "Themes"],
