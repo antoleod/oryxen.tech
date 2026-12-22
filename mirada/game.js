@@ -1,7 +1,7 @@
 import { features, isBlinking, median, read, shape } from './control.js?v=4';
-import { note, dump } from './log.js?v=4';
+import { note, dump } from './log.js?v=5';
 
-note('version', 4);
+note('version', 5);
 const usesCamera = () => mode === 'eyes' || mode === 'head';
 
 const VISION = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
@@ -41,6 +41,30 @@ function say(text, buttons = false) {
 
 /* ---------- eyes ---------- */
 
+const CAMERA_HELP = 'Allow the camera for this site, close other tabs or apps that use it, then reload.';
+
+// A camera request can stay pending for ever (hidden prompt, camera busy), so give up and say why
+const within = (promise, ms, message) =>
+  Promise.race([promise, wait(ms).then(() => Promise.reject(new Error(message)))]);
+
+async function openCamera() {
+  const permission = await navigator.permissions?.query({ name: 'camera' }).then((p) => p.state, () => 'unknown');
+  note('camera asked', { permission });
+  const request = navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 } });
+  let stream;
+  try {
+    stream = await within(request, 15000, `The camera did not answer. ${CAMERA_HELP}`);
+    note('camera granted');
+    video.srcObject = stream;
+    await within(video.play(), 5000, `The camera opened but shows no picture. ${CAMERA_HELP}`);
+    return stream;
+  } catch (err) {
+    // release the camera, also if it only arrives after we stopped waiting
+    request.then((s) => s.getTracks().forEach((t) => t.stop()), () => {});
+    if (err.name === 'NotReadableError') throw new Error(`The camera is busy. ${CAMERA_HELP}`);
+    throw err;
+  }
+}
 let landmarker;
 let latest = null; // features of the last frame with a visible face
 let calibration = null;
@@ -49,9 +73,7 @@ async function startEyes() {
   say('Starting the camera…');
   if (!landmarker) {
     let t = performance.now();
-    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 } });
-    video.srcObject = stream;
-    await video.play();
+    const stream = await openCamera();
     const { width, height, frameRate } = stream.getVideoTracks()[0].getSettings();
     note('camera', { ms: performance.now() - t, width, height, frameRate });
     t = performance.now();
