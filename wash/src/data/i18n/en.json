@@ -36,6 +36,11 @@
     "legend_pii": "Personal",
     "legend_pci": "Financial",
     "legend_token": "Token",
+    "review_warning": "⚠️ Check the text before pasting it into an AI: some data may slip through.",
+    "history_save": "Save my original texts on this device",
+    "history_save_hint": "Off: the draft and history disappear when you close the tab. On: they are stored here, unencrypted.",
+    "toast_history_on": "History on: your texts are saved on this device.",
+    "toast_history_off": "History off and deleted from this device.",
     "history_title": "Recent conversations",
     "history_clear": "Clear conversations",
     "history_empty": "No sanitized conversations yet.",
@@ -68,6 +73,8 @@
     "toast_cleared": "Everything cleared.",
     "toast_undo": "Action undone.",
     "toast_copied": "Result copied to clipboard.",
+    "toast_copied_full": "The full report contains the original data: do not paste it into an AI.",
+    "toast_entities_failed": "The name dictionary did not load: reload the page, names will not be hidden.",
     "toast_copy_fail": "Could not copy. Please select the text manually.",
     "toast_exported": "Exported as {filename}",
     "toast_imported": "File \"{name}\" loaded.",
@@ -258,7 +265,26 @@
     "toast_no_custom_patterns": "No custom patterns to share.",
     "toast_pack_invalid": "Could not read the pack (invalid JSON).",
     "toast_pack_imported": "Pack imported: {added} added, {skipped} skipped.",
-    "toast_pack_exported": "Pack exported ({n} patterns, no personal data)."
+    "toast_pack_exported": "Pack exported ({n} patterns, no personal data).",
+    "btn_export_menu": "Export",
+    "tip_paste": "Paste or type text with sensitive data",
+    "tip_audit": "Audit detects and highlights risks in real time",
+    "tip_sanitize": "Sanitize replaces data with reversible tokens",
+    "words_count": "words",
+    "toast_close": "Close notification",
+    "theme_light": "Light theme active. Click for dark.",
+    "theme_dark": "Dark theme active. Click for system.",
+    "theme_system": "Following system theme. Click for light.",
+    "btn_clean_format": "Clean format",
+    "btn_clean_format_title": "Clean format (removes invisible spaces and empty lines)",
+    "toast_format_cleaned": "Prompt formatting optimized and cleaned.",
+    "toast_format_already_clean": "The prompt already has clean formatting.",
+    "btn_use_clean_input": "Load as input",
+    "toast_loaded_clean_input": "Clean prompt loaded into input area.",
+    "version_label": "Version",
+    "version_modal_title": "About this version",
+    "version_modal_status": "Status: Stable",
+    "version_modal_desc": "Educational sandbox for detecting and sanitizing sensitive data in AI prompts."
   },
   "patterns": {
     "email": {
@@ -506,8 +532,8 @@
       "label": "Country in native spelling by dictionary"
     },
     "phone_be_national": {
-      "name": "Belgian phone by context",
-      "label": "Belgian phone number with label"
+      "name": "National phone (0…)",
+      "label": "Belgian, French, Dutch or UK national phone"
     },
     "address_be_street_context": {
       "name": "BE/NL/EN address by label",

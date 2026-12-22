@@ -36,6 +36,11 @@
     "legend_pii": "Personal",
     "legend_pci": "Financiero",
     "legend_token": "Token",
+    "review_warning": "⚠️ Revisa el texto antes de pegarlo en una IA: puede escaparse algún dato.",
+    "history_save": "Guardar mis textos originales en este dispositivo",
+    "history_save_hint": "Apagado: el borrador y el historial desaparecen al cerrar la pestaña. Encendido: se guardan aquí sin cifrar.",
+    "toast_history_on": "Historial activado: tus textos se guardan en este dispositivo.",
+    "toast_history_off": "Historial desactivado y borrado de este dispositivo.",
     "history_title": "Ultimas conversaciones",
     "history_clear": "Limpiar conversaciones",
     "history_empty": "No hay conversaciones limpiadas todavia.",
@@ -68,6 +73,8 @@
     "toast_cleared": "Todo limpiado.",
     "toast_undo": "Acción deshecha.",
     "toast_copied": "Resultado copiado al portapapeles.",
+    "toast_copied_full": "El informe completo lleva los datos originales: no lo pegues en una IA.",
+    "toast_entities_failed": "No se cargó el diccionario de nombres: recarga la página, los nombres no se ocultarán.",
     "toast_copy_fail": "No se pudo copiar. Selecciona el texto manualmente.",
     "toast_exported": "Exportado como {filename}",
     "toast_imported": "Archivo \"{name}\" cargado.",
@@ -258,7 +265,26 @@
     "toast_no_custom_patterns": "No hay patrones personalizados que compartir.",
     "toast_pack_invalid": "No se pudo leer el pack (JSON inválido).",
     "toast_pack_imported": "Pack importado: {added} añadidos, {skipped} omitidos.",
-    "toast_pack_exported": "Pack exportado ({n} patrones, sin datos personales)."
+    "toast_pack_exported": "Pack exportado ({n} patrones, sin datos personales).",
+    "btn_export_menu": "Exportar",
+    "tip_paste": "Pega o escribe texto con datos sensibles",
+    "tip_audit": "Auditar detecta y resalta riesgos en tiempo real",
+    "tip_sanitize": "Sanitizar reemplaza los datos por tokens reversibles",
+    "words_count": "palabras",
+    "toast_close": "Cerrar notificación",
+    "theme_light": "Tema claro activo. Clic para oscuro.",
+    "theme_dark": "Tema oscuro activo. Clic para sistema.",
+    "theme_system": "Siguiendo el sistema. Clic para claro.",
+    "btn_clean_format": "Limpiar formato",
+    "btn_clean_format_title": "Limpiar formato (elimina espacios invisibles y líneas vacías)",
+    "toast_format_cleaned": "Formato del prompt optimizado y limpiado.",
+    "toast_format_already_clean": "El prompt ya tiene un formato limpio.",
+    "btn_use_clean_input": "Cargar como entrada",
+    "toast_loaded_clean_input": "Prompt limpio cargado en el área de entrada.",
+    "version_label": "Versión",
+    "version_modal_title": "Acerca de la versión",
+    "version_modal_status": "Estado: Estable",
+    "version_modal_desc": "Sandbox educativo para la detección y sanitización de datos sensibles en prompts de IA."
   },
   "patterns": {
     "email": {
@@ -506,8 +532,8 @@
       "label": "País en grafía nativa por diccionario"
     },
     "phone_be_national": {
-      "name": "Telefono BE por contexto",
-      "label": "Numero de telefono belga con etiqueta"
+      "name": "Teléfono nacional (0…)",
+      "label": "Teléfono nacional belga, francés, neerlandés o británico"
     },
     "address_be_street_context": {
       "name": "Direccion BE/NL/EN por etiqueta",

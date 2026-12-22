@@ -3,7 +3,7 @@
  * All keys and limits are defined here to avoid magic strings/numbers.
  */
 export const CONFIG = Object.freeze({
-    VERSION: '2.1.0',
+    VERSION: '1.0.5.1',
 
     // localStorage keys
     STORAGE: {
@@ -14,6 +14,7 @@ export const CONFIG = Object.freeze({
         CORRECTIONS:     'dlp_corrections',      // opt-in: remember session decisions
         CORRECTIONS_ON:  'dlp_corrections_persist',
         HISTORY:         'dlp_history',
+        HISTORY_ON:      'dlp_history_on',       // opt-in: keep original texts on this device
         LANGUAGE:        'dlp_language',
     },
 
