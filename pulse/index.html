@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>PulseOne</title>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
@@ -34,6 +34,7 @@
     <link rel="apple-touch-icon" href="/pulse/icons/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/pulse/icons/icon-192.png" />
     <link rel="manifest" href="/pulse/manifest.json" />
+      <script>window.__PULSE_BASE__ = '/pulse';</script>
   </head>
 
   <body>
@@ -43,7 +44,7 @@
     </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/pulse/_expo/static/js/web/__expo-metro-runtime-1f8f5d3ca6b7f58204d51e14506d73fb.js" defer></script><script src="/pulse/_expo/static/js/web/__common-5e2f138467af88888d0402679a66a1f0.js" defer></script><script src="/pulse/_expo/static/js/web/index-32780e2b208ca333f94cf2eaa93a6d54.js" defer></script>
+  <script src="/pulse/_expo/static/js/web/__expo-metro-runtime-ea47b717f89e3e290956da6f9acce0d9.js" defer></script><script src="/pulse/_expo/static/js/web/__common-3d2cd917012fbdffa0ec925ec226fd13.js" defer></script><script src="/pulse/_expo/static/js/web/index-fa1856f2d4d2a52398c2d240fd7f046a.js" defer></script>
 
   <script>
     // Restore route from 404.html redirect
@@ -51,7 +52,7 @@
       var redirect = sessionStorage.getItem('spa_redirect');
       if (redirect) {
         sessionStorage.removeItem('spa_redirect');
-        window.history.replaceState(null, '', '' + redirect);
+        window.history.replaceState(null, '', '/pulse' + redirect);
       }
     })();
     if ('serviceWorker' in navigator) {
