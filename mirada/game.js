@@ -1,7 +1,7 @@
 import { headPose, point, median, shape } from './control.js?v=6';
 import { note, dump } from './log.js?v=6';
 
-note('version', 6);
+note('version', 8);
 const VISION = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 const ROUND = 60;
@@ -53,16 +53,41 @@ async function openCamera() {
   try {
     stream = await within(request, 15000, `The camera did not answer. ${CAMERA_HELP}`);
     note('camera granted');
+    releaseCamera();
     video.srcObject = stream;
     await within(video.play(), 5000, `The camera opened but shows no picture. ${CAMERA_HELP}`);
-    return stream;
+    const { width, height, frameRate } = stream.getVideoTracks()[0].getSettings();
+    note('camera', { width, height, frameRate });
   } catch (err) {
     // release the camera, also if it only arrives after we stopped waiting
     request.then((s) => s.getTracks().forEach((t) => t.stop()), () => {});
+    releaseCamera();
     if (err.name === 'NotReadableError') throw new Error(`The camera is busy. ${CAMERA_HELP}`);
     throw err;
   }
 }
+
+function releaseCamera() {
+  video.srcObject?.getTracks().forEach((t) => t.stop());
+  video.srcObject = null;
+  latest = null;
+}
+
+// On Android a second page gets no picture while this one holds the camera,
+// so give it back as soon as the player leaves and take it again on return.
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (video.srcObject) note('camera released');
+    releaseCamera();
+  } else if (mode === 'nose' && playing && !video.srcObject) {
+    openCamera().catch((err) => {
+      playing = false;
+      note('camera lost', err.message);
+      say(err.message, true);
+    });
+  }
+});
+
 let landmarker;
 let latest = null; // head pose of the last frame with a visible face
 let calibration = null;
@@ -70,12 +95,9 @@ let aim = null; // where the nose points, in [-1, 1]
 
 async function startCamera() {
   say('Starting the camera…');
+  if (!video.srcObject) await openCamera();
   if (!landmarker) {
     let t = performance.now();
-    const stream = await openCamera();
-    const { width, height, frameRate } = stream.getVideoTracks()[0].getSettings();
-    note('camera', { ms: performance.now() - t, width, height, frameRate });
-    t = performance.now();
     say('Loading the face model (a few seconds)…');
     const { FaceLandmarker, FilesetResolver } = await import(`${VISION}/vision_bundle.mjs`);
     const files = await FilesetResolver.forVisionTasks(`${VISION}/wasm`);
@@ -124,7 +146,7 @@ function watchFace() {
   let lastTime = -1;
   const tick = () => {
     requestAnimationFrame(tick);
-    if (video.currentTime === lastTime) return;
+    if (video.readyState < 2 || video.currentTime === lastTime) return;
     lastTime = video.currentTime;
     const before = performance.now();
     const res = landmarker.detectForVideo(video, before);
