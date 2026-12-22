@@ -5,7 +5,7 @@
    no user sessions to disrupt, always want latest assets.
    ============================================================ */
 
-const CACHE_NAME = 'oryxen-v5';
+const CACHE_NAME = 'oryxen-v6';
 
 const PRECACHE_URLS = [
   '/',
