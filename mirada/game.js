@@ -1,4 +1,5 @@
 import { features, isBlinking, median, calibrate, read, shape } from './control.js?v=1';
+import { note, dump } from './log.js?v=1';
 
 const VISION = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
@@ -44,9 +45,13 @@ let calibration = null;
 async function startEyes() {
   say('Starting the camera…');
   if (!landmarker) {
+    let t = performance.now();
     const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: 640, height: 480 } });
     video.srcObject = stream;
     await video.play();
+    const { width, height, frameRate } = stream.getVideoTracks()[0].getSettings();
+    note('camera', { ms: performance.now() - t, width, height, frameRate });
+    t = performance.now();
     say('Loading the face model (a few seconds)…');
     const { FaceLandmarker, FilesetResolver } = await import(`${VISION}/vision_bundle.mjs`);
     const files = await FilesetResolver.forVisionTasks(`${VISION}/wasm`);
@@ -57,13 +62,41 @@ async function startEyes() {
       outputFaceBlendshapes: true,
       outputFacialTransformationMatrixes: true,
     });
-    landmarker = await FaceLandmarker.createFromOptions(files, options('GPU'))
-      .catch(() => FaceLandmarker.createFromOptions(files, options('CPU')));
+    note('library', { ms: performance.now() - t });
+    t = performance.now();
+    let delegate = 'GPU';
+    landmarker = await FaceLandmarker.createFromOptions(files, options('GPU')).catch((err) => {
+      note('gpu failed', err.message);
+      delegate = 'CPU';
+      return FaceLandmarker.createFromOptions(files, options('CPU'));
+    });
+    note('model', { ms: performance.now() - t, delegate });
     video.classList.add('on');
     watchFace();
   }
   calibration = await runCalibration();
 }
+
+const stats = { frames: 0, noFace: 0, blink: 0, ms: 0, maxMs: 0, draws: 0, since: performance.now() };
+
+// One summary line per second while the camera or a game is running
+setInterval(() => {
+  const secs = (performance.now() - stats.since) / 1000;
+  if (stats.frames || playing) {
+    note('stats', {
+      mode,
+      faceFps: stats.frames / secs,
+      drawFps: stats.draws / secs,
+      detectMs: stats.frames ? stats.ms / stats.frames : 0,
+      maxMs: stats.maxMs,
+      noFace: stats.noFace,
+      blink: stats.blink,
+      features: latest,
+      input: [input.x, input.y],
+    });
+  }
+  Object.assign(stats, { frames: 0, noFace: 0, blink: 0, ms: 0, maxMs: 0, draws: 0, since: performance.now() });
+}, 1000);
 
 function watchFace() {
   let lastTime = -1;
@@ -71,14 +104,23 @@ function watchFace() {
     requestAnimationFrame(tick);
     if (video.currentTime === lastTime) return;
     lastTime = video.currentTime;
-    const res = landmarker.detectForVideo(video, performance.now());
+    const before = performance.now();
+    const res = landmarker.detectForVideo(video, before);
+    const took = performance.now() - before;
+    stats.frames++;
+    stats.ms += took;
+    stats.maxMs = Math.max(stats.maxMs, took);
     if (!res.faceBlendshapes?.length) {
+      stats.noFace++;
       latest = null;
       if (mode === 'eyes') input = { x: 0, y: 0 };
       return;
     }
     const shapes = Object.fromEntries(res.faceBlendshapes[0].categories.map((c) => [c.categoryName, c.score]));
-    if (isBlinking(shapes)) return; // keep the previous direction while the eyes are closed
+    if (isBlinking(shapes)) {
+      stats.blink++;
+      return; // keep the previous direction while the eyes are closed
+    }
     latest = features(shapes, res.facialTransformationMatrixes?.[0]?.data);
     if (mode === 'eyes' && calibration) {
       const next = read(calibration, latest);
@@ -104,12 +146,14 @@ async function runCalibration() {
       await wait(33);
       if (latest) samples.push(latest);
     }
+    note('calibration ' + name, { samples: samples.length, median: samples.length ? median(samples) : null });
     if (samples.length < 10) break;
     poses[name] = median(samples);
   }
   $('target').hidden = true;
   document.body.classList.remove('calibrating');
   const result = Object.keys(poses).length === 5 ? calibrate(poses) : null;
+  note('calibration result', result ? { x: result.x, y: result.y } : 'rejected');
   if (!result) throw new Error('I could not read your gaze. Face a light, hold the phone at eye level and try again.');
   return result;
 }
@@ -146,6 +190,7 @@ async function start(chosen, setup) {
   try {
     await setup();
   } catch (err) {
+    note('start failed', { mode: chosen, name: err.name, message: err.message });
     say(err.name === 'NotAllowedError' ? 'Camera access was refused.' : err.message, true);
     return;
   }
@@ -157,10 +202,28 @@ async function start(chosen, setup) {
   player = { x: innerWidth / 2, y: innerHeight / 2 };
   newStar();
   playing = true;
+  note('game start', { mode: chosen });
 }
 
 $('eyes').onclick = () => start('eyes', startEyes);
 $('tilt').onclick = () => start('tilt', startTilt);
+
+/* ---------- log ---------- */
+
+$('logOpen').onclick = () => {
+  $('logText').value = dump();
+  $('logBox').hidden = false;
+};
+$('logClose').onclick = () => ($('logBox').hidden = true);
+$('logCopy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('logText').value);
+    $('logCopy').textContent = 'Copied';
+  } catch {
+    $('logText').select();
+    $('logCopy').textContent = 'Press and hold to copy';
+  }
+};
 
 const ARROWS = { ArrowLeft: ['x', -1], ArrowRight: ['x', 1], ArrowUp: ['y', 1], ArrowDown: ['y', -1] };
 addEventListener('keydown', (e) => ARROWS[e.key] && (keys[ARROWS[e.key][0]] = ARROWS[e.key][1]));
@@ -174,6 +237,7 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   ctx.clearRect(0, 0, innerWidth, innerHeight);
+  stats.draws++;
   if (!playing) return;
 
   const speed = Math.min(innerWidth, innerHeight) * 0.6;
@@ -198,6 +262,7 @@ function frame(now) {
   $('hud').textContent = `★ ${score} · ${Math.max(0, left)} s`;
   if (left <= 0) {
     playing = false;
+    note('game end', { score });
     say(`Time! You collected ${score} stars.`, true);
   }
 }

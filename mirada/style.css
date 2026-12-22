@@ -9,5 +9,9 @@ button{font:inherit;font-weight:600;padding:14px;border:0;border-radius:12px;bac
 button.ghost{background:transparent;border:1px solid #6d7cff}
 [hidden]{display:none!important}
 #cam.on{display:block!important;position:fixed;right:12px;bottom:12px;width:96px;border-radius:10px;transform:scaleX(-1);opacity:.7}
+header{z-index:1}
+header button{padding:6px 14px;font-size:14px}
+#logBox{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;gap:10px;padding:16px;background:#0b1020}
+#logBox textarea{flex:1;font:11px/1.4 monospace;background:#151b33;color:#f2f4ff;border:0;border-radius:10px;padding:10px;user-select:text;touch-action:auto}
 #target{position:fixed;width:28px;height:28px;margin:-14px;border-radius:50%;background:#ffd166;box-shadow:0 0 0 8px #ffd16644}
 body.calibrating #panel{top:65%}
