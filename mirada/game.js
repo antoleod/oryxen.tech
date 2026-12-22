@@ -1,9 +1,7 @@
-import { features, isBlinking, median, read, shape } from './control.js?v=4';
-import { note, dump } from './log.js?v=5';
+import { headPose, point, median, shape } from './control.js?v=6';
+import { note, dump } from './log.js?v=6';
 
-note('version', 5);
-const usesCamera = () => mode === 'eyes' || mode === 'head';
-
+note('version', 6);
 const VISION = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 const ROUND = 60;
@@ -36,10 +34,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 function say(text, buttons = false) {
   $('panel').hidden = false;
   $('msg').textContent = text;
-  $('eyes').hidden = $('head').hidden = $('tilt').hidden = !buttons;
+  $('nose').hidden = $('tilt').hidden = !buttons;
 }
 
-/* ---------- eyes ---------- */
+/* ---------- camera ---------- */
 
 const CAMERA_HELP = 'Allow the camera for this site, close other tabs or apps that use it, then reload.';
 
@@ -66,10 +64,11 @@ async function openCamera() {
   }
 }
 let landmarker;
-let latest = null; // features of the last frame with a visible face
+let latest = null; // head pose of the last frame with a visible face
 let calibration = null;
+let aim = null; // where the nose points, in [-1, 1]
 
-async function startEyes() {
+async function startCamera() {
   say('Starting the camera…');
   if (!landmarker) {
     let t = performance.now();
@@ -84,7 +83,6 @@ async function startEyes() {
       baseOptions: { modelAssetPath: MODEL, delegate },
       runningMode: 'VIDEO',
       numFaces: 1,
-      outputFaceBlendshapes: true,
     });
     note('library', { ms: performance.now() - t });
     t = performance.now();
@@ -99,9 +97,10 @@ async function startEyes() {
     watchFace();
   }
   calibration = await runCalibration();
+  aim = { x: 0, y: 0 };
 }
 
-const stats = { frames: 0, noFace: 0, blink: 0, ms: 0, maxMs: 0, draws: 0, since: performance.now() };
+const stats = { frames: 0, noFace: 0, ms: 0, maxMs: 0, draws: 0, since: performance.now() };
 
 // One summary line per second while the camera or a game is running
 setInterval(() => {
@@ -114,12 +113,11 @@ setInterval(() => {
       detectMs: stats.frames ? stats.ms / stats.frames : 0,
       maxMs: stats.maxMs,
       noFace: stats.noFace,
-      blink: stats.blink,
-      features: latest,
-      input: [input.x, input.y],
+      head: latest,
+      input: mode === 'nose' ? aim : input,
     });
   }
-  Object.assign(stats, { frames: 0, noFace: 0, blink: 0, ms: 0, maxMs: 0, draws: 0, since: performance.now() });
+  Object.assign(stats, { frames: 0, noFace: 0, ms: 0, maxMs: 0, draws: 0, since: performance.now() });
 }, 1000);
 
 function watchFace() {
@@ -134,33 +132,26 @@ function watchFace() {
     stats.frames++;
     stats.ms += took;
     stats.maxMs = Math.max(stats.maxMs, took);
-    if (!res.faceBlendshapes?.length) {
+    if (!res.faceLandmarks?.length) {
       stats.noFace++;
-      latest = null;
-      if (usesCamera()) input = { x: 0, y: 0 };
+      latest = null; // the ball stays where it was
       return;
     }
-    const shapes = Object.fromEntries(res.faceBlendshapes[0].categories.map((c) => [c.categoryName, c.score]));
-    if (isBlinking(shapes)) {
-      stats.blink++;
-      return; // keep the previous direction while the eyes are closed
-    }
-    latest = features(shapes, res.faceLandmarks[0]);
-    if (usesCamera() && calibration) {
-      const next = read(calibration, latest, mode === 'head');
-      input = { x: input.x * 0.6 + next.x * 0.4, y: input.y * 0.6 + next.y * 0.4 };
+    latest = headPose(res.faceLandmarks[0]);
+    if (mode === 'nose' && calibration) {
+      const next = point(calibration, latest);
+      aim = { x: aim.x * 0.5 + next.x * 0.5, y: aim.y * 0.5 + next.y * 0.5 };
     }
   };
   tick();
 }
-
 // One resting pose is enough: look at the dot for a moment.
 async function runCalibration() {
   document.body.classList.add('calibrating');
   $('target').hidden = false;
   $('target').style.left = '50%';
-  $('target').style.top = '40%';
-  say('Hold the phone at eye level and look at the dot.');
+  $('target').style.top = '50%';
+  say('Hold the phone at eye level and point your nose at the dot.');
   await wait(600);
   const samples = [];
   for (let i = 0; i < 20; i++) {
@@ -234,8 +225,7 @@ async function start(chosen, setup) {
   note('game start', { mode: chosen });
 }
 
-$('eyes').onclick = () => start('eyes', startEyes);
-$('head').onclick = () => start('head', startEyes);
+$('nose').onclick = () => start('nose', startCamera);
 $('tilt').onclick = () => start('tilt', startTilt);
 
 /* ---------- log ---------- */
@@ -257,8 +247,9 @@ $('logCopy').onclick = async () => {
 
 // Tap the game to take the current pose as the new rest position
 canvas.onpointerdown = () => {
-  if (usesCamera() && playing && latest) {
+  if (mode === 'nose' && playing && latest) {
     calibration = latest;
+    aim = { x: 0, y: 0 };
     note('recentred', latest);
   }
   if (mode === 'tilt') tiltZero = null;
@@ -279,9 +270,16 @@ function frame(now) {
   stats.draws++;
   if (!playing) return;
 
-  const speed = Math.min(innerWidth, innerHeight) * 0.6;
-  player.x = clamp(player.x + (keys.x || input.x) * speed * dt, innerWidth);
-  player.y = clamp(player.y - (keys.y || input.y) * speed * dt, innerHeight);
+  if (mode === 'nose') {
+    // go to where the nose points
+    const k = Math.min(1, dt * 15);
+    player.x += (clamp(((1 + aim.x) * innerWidth) / 2, innerWidth) - player.x) * k;
+    player.y += (clamp(((1 - aim.y) * innerHeight) / 2, innerHeight) - player.y) * k;
+  } else {
+    const speed = Math.min(innerWidth, innerHeight) * 0.6;
+    player.x = clamp(player.x + (keys.x || input.x) * speed * dt, innerWidth);
+    player.y = clamp(player.y - (keys.y || input.y) * speed * dt, innerHeight);
+  }
   if (Math.hypot(player.x - star.x, player.y - star.y) < 36) {
     score++;
     newStar();
