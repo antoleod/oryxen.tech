@@ -18,9 +18,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@700&family=Handjet:wght@700&family=Bagel+Fat+One&family=Bungee&family=Jersey+20&family=VT323&family=Barlow+Condensed:wght@600&family=Righteous&family=Share+Tech+Mono&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=1fe7c0f3">
 <script>(function(){var t;try{t=localStorage.getItem('oryxen-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme:light)').matches?'light':'dark';document.documentElement.dataset.theme=t})()</script>
-<script src="app.js" defer></script>
+<script src="app.js?v=15098de8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -32,9 +32,9 @@
 <div class="intro"><h1>Dress your phone in cloth, neon or falling code.</h1>
 <p>Eight icon and theme collections for Android, Samsung and Huawei phones. Pick one, then tap the apps on its home screen.</p>
 <fieldset class="pick"><legend class="sr">Collection</legend><label><input type="radio" name="col" value="telar"><span><img src="img/telar/icon-telefono.webp" width="192" height="192" alt=""><b class="f-telar">Telar</b></span></label><label><input type="radio" name="col" value="calado"><span><img src="img/calado/icon-telefono.webp" width="192" height="192" alt=""><b class="f-calado">Calado</b></span></label><label><input type="radio" name="col" value="chicha" checked><span><img src="img/chicha/icon-telefono.webp" width="192" height="192" alt=""><b class="f-chicha">Chicha</b></span></label><label><input type="radio" name="col" value="disquete"><span><img src="img/disquete/icon-telefono.webp" width="192" height="192" alt=""><b class="f-disquete">Disquete</b></span></label><label><input type="radio" name="col" value="lluvia"><span><img src="img/lluvia/icon-telefono.webp" width="192" height="192" alt=""><b class="f-lluvia">Lluvia</b></span></label><label><input type="radio" name="col" value="patente"><span><img src="img/patente/icon-telefono.webp" width="192" height="192" alt=""><b class="f-patente">Patente</b></span></label><label><input type="radio" name="col" value="capsula"><span><img src="img/capsula/icon-telefono.webp" width="192" height="192" alt=""><b class="f-capsula">Cápsula</b></span></label><label><input type="radio" name="col" value="cuarzo"><span><img src="img/cuarzo/icon-telefono.webp" width="192" height="192" alt=""><b class="f-cuarzo">Cuarzo</b></span></label></fieldset></div>
-<div class="phone"><img id="screen" src="img/chicha/inicio.webp" width="720" height="1560" alt="Chicha collection, home">
+<div class="phone" id="phone"><img id="screen" src="img/chicha/inicio.webp" width="720" height="1560" alt="Chicha collection, home">
 <div id="spots"><button type="button" data-go="contactos" style="left:3%;top:58%" aria-label="Open Contacts"></button><button type="button" data-go="telefono" style="left:5%;top:84.5%" aria-label="Open Phone"></button><button type="button" data-go="mensajes" style="left:28%;top:84.5%" aria-label="Open Messages"></button><button type="button" data-go="ajustes" style="left:72%;top:84.5%" aria-label="Open Settings"></button></div>
-<button type="button" id="home" aria-label="Go to home screen" hidden></button></div>
+<button type="button" id="home" aria-label="Go to home screen" hidden></button></div><p class="sr" role="status" id="status"></p>
 <fieldset class="screens"><legend>Screens</legend><label><input type="radio" name="screen" value="bloqueo"><span>Lock screen</span></label><label><input type="radio" name="screen" value="inicio" checked><span>Home</span></label><label><input type="radio" name="screen" value="cajon"><span>All apps</span></label><label><input type="radio" name="screen" value="mensajes"><span>Messages</span></label><label><input type="radio" name="screen" value="telefono"><span>Phone</span></label><label><input type="radio" name="screen" value="contactos"><span>Contacts</span></label><label><input type="radio" name="screen" value="ajustes"><span>Settings</span></label></fieldset>
 </div></section>
 
