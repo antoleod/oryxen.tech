@@ -15,7 +15,7 @@
 .home .btn--primary,.nav__actions .nav__cta{background:#6d28d9;box-shadow:none;}
 .home .btn--primary:hover,.nav__actions .nav__cta:hover{background:#7c3aed;box-shadow:none;}
 .shelf{margin-top:clamp(2.5rem,5vw,4rem);background:linear-gradient(transparent 9rem,var(--band) 9rem);}
-.shelf__list{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.9rem,1.8vw,1.75rem);list-style:none;}
+.shelf__list{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(.8rem,1.5vw,1.4rem);list-style:none;}
 .shelf__list a{display:block;text-decoration:none;color:#fff;}
 .shelf__phone{display:block;height:clamp(17rem,31vw,27rem);overflow:hidden;border:5px solid #0a0a0f;border-bottom:0;border-radius:1.6rem 1.6rem 0 0;background:#0a0a0f;box-shadow:0 0 0 1px rgba(255,255,255,.16);}
 .shelf__phone img{display:block;width:100%;height:auto;}

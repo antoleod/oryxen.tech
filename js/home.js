@@ -1,7 +1,7 @@
 /* Home page: fills the product lists and the tools list from /data, and copies the email address. */
 (async function () {
   'use strict';
-  const PLAY = ['flowlyne', 'pulse', 'lenaland', 'themes'];
+  const PLAY = ['flowlyne', 'pulse', 'recreo', 'lenaland', 'themes'];
 
   const el = (tag, cls, text) => {
     const e = document.createElement(tag);
