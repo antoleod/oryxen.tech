@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mirada — steer with your eyes</title>
+<meta name="description" content="A small game you steer by looking or by tilting your phone. The camera image never leaves your device.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<canvas id="stage"></canvas>
+<video id="cam" playsinline muted hidden></video>
+<header><a href="/">Oryxen</a><span id="hud"></span></header>
+<div id="target" hidden></div>
+<main id="panel">
+  <h1>Mirada</h1>
+  <p id="msg">Collect the stars. Look (and nudge your head) where you want to go. The camera image stays on your phone.</p>
+  <button id="eyes">Play with my eyes</button>
+  <button id="tilt" class="ghost">Play by tilting</button>
+</main>
+<script type="module" src="game.js?v=1"></script>
+</body>
+</html>
