@@ -1,7 +1,6 @@
 // Interactive phone: choose a collection, tap an app to open it, tap the home bar to go back.
 const $ = (s) => document.querySelector(s);
 const hero = $('#hero'), img = $('#screen'), spots = $('#spots'), home = $('#home');
-const phone = $('#phone'), pick = $('.pick'), status = $('#status');
 const quiet = matchMedia('(prefers-reduced-motion: reduce)');
 const valor = (n) => $(`input[name=${n}]:checked`);
 const ruta = (c, s) => `img/${c}/${s}.webp`;
@@ -16,7 +15,6 @@ async function pintar(desde) {
   hero.dataset.col = col;
   img.src = nueva.src;
   img.alt = `${valor('col').nextElementSibling.textContent.trim()} collection, ${scr.nextElementSibling.textContent.toLowerCase()}`;
-  if (desde !== null) status.textContent = img.alt; // read aloud, except on page load
   spots.hidden = scr.value !== 'inicio';
   home.hidden = scr.value === 'inicio';
   home.classList.toggle('full', scr.value === 'bloqueo'); // the whole lock screen unlocks
@@ -30,19 +28,7 @@ function ir(s, desde) {
   return pintar(desde);
 }
 
-document.querySelectorAll('.hero input').forEach(i => i.addEventListener('change', () => {
-  pintar();
-  // On a phone the preview sits below the choices: bring both on screen, or the change goes unseen.
-  const p = phone.getBoundingClientRect();
-  const debajo = p.top >= pick.getBoundingClientRect().bottom, behavior = quiet.matches ? 'auto' : 'smooth';
-  if (i.name === 'col' && debajo && p.bottom > innerHeight) pick.scrollIntoView({ block: 'start', behavior });
-  else if (p.top < 0 || p.bottom > innerHeight) phone.scrollIntoView({ block: 'center', behavior });
-}));
-// Only some apps open. A tap anywhere else shows which ones.
-phone.addEventListener('click', (e) => {
-  if (spots.hidden || e.target.closest('button')) return;
-  for (const b of spots.children) b.animate([{ boxShadow: 'inset 0 0 0 3px #fff, inset 0 0 0 5px #000' }, { boxShadow: 'inset 0 0 0 3px #fff, inset 0 0 0 5px #000', offset: .7 }, { boxShadow: 'inset 0 0 0 3px #fff0, inset 0 0 0 5px #0000' }], 1200);
-});
+document.querySelectorAll('.hero input').forEach(i => i.addEventListener('change', () => pintar()));
 spots.addEventListener('click', async (e) => {
   const b = e.target.closest('button');
   if (!b) return;
@@ -53,4 +39,4 @@ home.addEventListener('click', async () => {
   await ir('inicio');
   spots.querySelector('button').focus({ preventScroll: true });
 });
-pintar(null); // the browser may restore a previous choice on reload
+pintar(); // the browser may restore a previous choice on reload
