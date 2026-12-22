@@ -5,7 +5,7 @@
    no user sessions to disrupt, always want latest assets.
    ============================================================ */
 
-const CACHE_NAME = 'oryxen-v7';
+const CACHE_NAME = 'oryxen-v8';
 
 const PRECACHE_URLS = [
   '/',
@@ -15,7 +15,7 @@ const PRECACHE_URLS = [
   '/privacy.html',
   '/css/styles.css',
   '/css/perf.css',
-  '/css/work.css',
+  '/css/work.css?v=8',
   '/css/home.css',
   '/js/home.js',
   '/js/script.js',

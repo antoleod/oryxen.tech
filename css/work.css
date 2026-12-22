@@ -1,11 +1,11 @@
 /* Selected Work section */
-.work__panels{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;}
+.work__panels{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;}
 .work__panel{display:flex;flex-direction:column;border-radius:var(--radius);overflow:hidden;background:var(--work-bg);color:var(--work-ink);text-decoration:none;}
 .work__panel:focus-visible{outline:3px solid var(--primary);outline-offset:4px;}
 .work__text{padding:1.4rem 1.25rem 1.25rem;}
 .work__name{font-size:1.5rem;font-weight:700;letter-spacing:-.025em;line-height:1.2;margin-bottom:.4rem;}
 .work__desc{font-size:.975rem;line-height:1.6;}
-.work__shot{flex:1;height:19rem;padding:0 1.25rem;overflow:hidden;}
+.work__shot{height:23rem;margin-top:auto;padding:0 1.25rem;overflow:hidden;}
 .work__shot img{display:block;width:min(100%,15rem);height:auto;margin:0 auto;border-radius:1.5rem;border:5px solid #0a0a0f;transition:transform var(--t-slow);}
 .work__panel:hover .work__shot img{transform:translateY(-1.25rem);}
 .work__panel--telar{--work-bg:#dde3ea;--work-ink:#1b2450;}
@@ -13,10 +13,15 @@
 .work__panel--chicha{--work-bg:#5b17c9;--work-ink:#fff;}
 .work__panel--disquete{--work-bg:#008080;--work-ink:#fff;}
 .work__panel--lluvia{--work-bg:#001a09;--work-ink:#e3ffec;}
+.work__panel--patente{--work-bg:#0a2f66;--work-ink:#fff;}
+.work__panel--capsula{--work-bg:#ffe3a6;--work-ink:#4a1d0a;}
+.work__panel--cuarzo{--work-bg:#343a43;--work-ink:#e8eddd;}
 @media (max-width:900px){
-  .work__panels{grid-template-columns:1fr;}
-  .work__panel{display:grid;grid-template-columns:1.1fr 1fr;}
-  .work__text{padding:1.5rem 0 1.5rem 1.5rem;align-self:center;}
-  .work__shot{height:12rem;padding:1.5rem 1.25rem 0;}
+  .work__panels{grid-template-columns:1fr 1fr;gap:.75rem;}
+  .work__text{padding:1.1rem 1rem;}
+  .work__name{font-size:1.3rem;}
+  .work__desc{font-size:.9375rem;line-height:1.5;}
+  .work__shot{padding:0 1rem;}
 }
+@media (max-width:600px){.work__shot{height:13rem;}}
 @media (prefers-reduced-motion:reduce){.work__shot img{transition:none;}.work__panel:hover .work__shot img{transform:none;}}
