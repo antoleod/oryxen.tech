@@ -22,23 +22,23 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700;900&family=Nunito:wght@600;800&display=swap" rel="stylesheet" />
     <script>
-      (function normalizeSpaRedirect() {
-        var redirect = window.location.search;
-        if (!redirect || redirect.indexOf('/?') !== -1 || redirect.indexOf('?/') === -1) return;
-
-        var decoded = redirect
-          .slice(1)
-          .replace(/^\/?\?\/?/, '/')
-          .replace(/~and~/g, '&');
-
-        var target = window.location.pathname.replace(/\/$/, '') + decoded + window.location.hash;
-        window.history.replaceState(null, '', target);
-      })();
+      // Same steps as src/app/routing/entryUrl.js.
+      (function normalizeEntry(base, l) {
+        var target = null;
+        if (l.search.indexOf('?/') === 0) {
+          var parts = l.search.slice(2).split('&');
+          var params = parts.slice(1).join('&').replace(/~and~/g, '&');
+          target = base + parts[0].replace(/~and~/g, '&') + (params ? '?' + params : '') + l.hash;
+        } else if (l.pathname !== base && l.pathname.length > 1 && l.pathname.slice(-1) === '/') {
+          target = l.pathname.replace(/\/+$/, '') + l.search + l.hash;
+        }
+        if (target) window.history.replaceState(null, '', target);
+      })('/lenaland/', window.location);
     </script>
-    <script type="module" crossorigin src="/lenaland/assets/index-6LxDPmv8.js"></script>
-    <link rel="stylesheet" crossorigin href="/lenaland/assets/index-CR5wUkPK.css">
+    <script type="module" crossorigin src="/lenaland/assets/index-DpdlKvOb.js"></script>
+    <link rel="stylesheet" crossorigin href="/lenaland/assets/index-CVsbCEbN.css">
   <link rel="manifest" href="/lenaland/manifest.webmanifest"></head>
   <body>
-    <div id="root"></div>
+    <div id="root"></div>
   </body>
 </html>
