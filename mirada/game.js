@@ -1,5 +1,8 @@
-import { features, isBlinking, median, calibrate, read, shape } from './control.js?v=1';
-import { note, dump } from './log.js?v=1';
+import { features, isBlinking, median, read, shape } from './control.js?v=4';
+import { note, dump } from './log.js?v=4';
+
+note('version', 4);
+const usesCamera = () => mode === 'eyes' || mode === 'head';
 
 const VISION = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
 const MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
@@ -33,7 +36,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 function say(text, buttons = false) {
   $('panel').hidden = false;
   $('msg').textContent = text;
-  $('eyes').hidden = $('tilt').hidden = !buttons;
+  $('eyes').hidden = $('head').hidden = $('tilt').hidden = !buttons;
 }
 
 /* ---------- eyes ---------- */
@@ -60,7 +63,6 @@ async function startEyes() {
       runningMode: 'VIDEO',
       numFaces: 1,
       outputFaceBlendshapes: true,
-      outputFacialTransformationMatrixes: true,
     });
     note('library', { ms: performance.now() - t });
     t = performance.now();
@@ -113,7 +115,7 @@ function watchFace() {
     if (!res.faceBlendshapes?.length) {
       stats.noFace++;
       latest = null;
-      if (mode === 'eyes') input = { x: 0, y: 0 };
+      if (usesCamera()) input = { x: 0, y: 0 };
       return;
     }
     const shapes = Object.fromEntries(res.faceBlendshapes[0].categories.map((c) => [c.categoryName, c.score]));
@@ -121,43 +123,35 @@ function watchFace() {
       stats.blink++;
       return; // keep the previous direction while the eyes are closed
     }
-    latest = features(shapes, res.facialTransformationMatrixes?.[0]?.data);
-    if (mode === 'eyes' && calibration) {
-      const next = read(calibration, latest);
+    latest = features(shapes, res.faceLandmarks[0]);
+    if (usesCamera() && calibration) {
+      const next = read(calibration, latest, mode === 'head');
       input = { x: input.x * 0.6 + next.x * 0.4, y: input.y * 0.6 + next.y * 0.4 };
     }
   };
   tick();
 }
 
+// One resting pose is enough: look at the dot for a moment.
 async function runCalibration() {
-  const steps = { center: [50, 40], right: [92, 40], left: [8, 40], up: [50, 9], down: [50, 91] };
-  const poses = {};
   document.body.classList.add('calibrating');
   $('target').hidden = false;
-  for (const [name, [x, y]] of Object.entries(steps)) {
-    $('target').style.left = `${x}%`;
-    $('target').style.top = `${y}%`;
-    say(name === 'center' ? 'Hold the phone still and look at the dot.' : 'Look at the dot, turning your head a little towards it.');
-    $('panel').hidden = name === 'down';
-    await wait(900);
-    const samples = [];
-    for (let i = 0; i < 30; i++) {
-      await wait(33);
-      if (latest) samples.push(latest);
-    }
-    note('calibration ' + name, { samples: samples.length, median: samples.length ? median(samples) : null });
-    if (samples.length < 10) break;
-    poses[name] = median(samples);
+  $('target').style.left = '50%';
+  $('target').style.top = '40%';
+  say('Hold the phone at eye level and look at the dot.');
+  await wait(600);
+  const samples = [];
+  for (let i = 0; i < 20; i++) {
+    await wait(40);
+    if (latest) samples.push(latest);
   }
   $('target').hidden = true;
   document.body.classList.remove('calibrating');
-  const result = Object.keys(poses).length === 5 ? calibrate(poses) : null;
-  note('calibration result', result ? { x: result.x, y: result.y } : 'rejected');
-  if (!result) throw new Error('I could not read your gaze. Face a light, hold the phone at eye level and try again.');
-  return result;
+  const center = samples.length >= 8 ? median(samples) : null;
+  note('calibration', { samples: samples.length, center });
+  if (!center) throw new Error('I could not see your face. Face a light and try again.');
+  return center;
 }
-
 /* ---------- tilt ---------- */
 
 let tiltZero = null;
@@ -169,10 +163,23 @@ function onTilt(e) {
 }
 
 async function startTilt() {
-  // iOS only grants motion access from a tap
+  // iOS only grants motion access from a tap. Some browsers answer "denied" and still send
+  // data, so what counts is whether readings arrive.
+  let answer = 'not needed';
   if (typeof DeviceOrientationEvent?.requestPermission === 'function') {
-    if ((await DeviceOrientationEvent.requestPermission()) !== 'granted') throw new Error('Motion access was refused.');
+    answer = await DeviceOrientationEvent.requestPermission().catch((err) => err.message);
   }
+  const arrived = await new Promise((resolve) => {
+    const done = (value) => {
+      removeEventListener('deviceorientation', check);
+      resolve(value);
+    };
+    const check = (e) => e.beta !== null && done(true);
+    addEventListener('deviceorientation', check);
+    setTimeout(done, 1500, false);
+  });
+  note('motion', { answer, arrived });
+  if (!arrived) throw new Error('No motion data. Allow "Motion sensors" for this site in your browser settings.');
   tiltZero = null;
   addEventListener('deviceorientation', onTilt);
 }
@@ -206,6 +213,7 @@ async function start(chosen, setup) {
 }
 
 $('eyes').onclick = () => start('eyes', startEyes);
+$('head').onclick = () => start('head', startEyes);
 $('tilt').onclick = () => start('tilt', startTilt);
 
 /* ---------- log ---------- */
@@ -223,6 +231,15 @@ $('logCopy').onclick = async () => {
     $('logText').select();
     $('logCopy').textContent = 'Press and hold to copy';
   }
+};
+
+// Tap the game to take the current pose as the new rest position
+canvas.onpointerdown = () => {
+  if (usesCamera() && playing && latest) {
+    calibration = latest;
+    note('recentred', latest);
+  }
+  if (mode === 'tilt') tiltZero = null;
 };
 
 const ARROWS = { ArrowLeft: ['x', -1], ArrowRight: ['x', 1], ArrowUp: ['y', 1], ArrowDown: ['y', -1] };

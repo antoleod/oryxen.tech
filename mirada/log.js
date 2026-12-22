@@ -4,7 +4,7 @@ const start = performance.now();
 const lines = [];
 const MAX = 600;
 
-const round = (v) => (typeof v === 'number' ? Math.round(v * 100) / 100 : v);
+const round = (v) => (typeof v === 'number' ? Math.round(v * 1000) / 1000 : v);
 
 export function note(event, data) {
   const t = ((performance.now() - start) / 1000).toFixed(1);
