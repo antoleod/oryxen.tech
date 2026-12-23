@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mirada — jump by blinking</title>
+<meta name="description" content="A small game where every blink makes the ball jump. The camera image never leaves your device.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+<canvas id="stage"></canvas>
+<video id="cam" playsinline muted hidden></video>
+<header><a href="/">Oryxen</a><span id="hud"></span><button id="logOpen" class="ghost">Log</button></header>
+<section id="logBox" hidden>
+  <textarea id="logText" readonly aria-label="Diagnostic log"></textarea>
+  <button id="logCopy">Copy log</button>
+  <button id="logClose" class="ghost">Close</button>
+</section>
+<main id="panel">
+  <h1>Blink to jump</h1>
+  <p id="msg">Every blink makes the ball jump over the next block. First you blink three times so the game can check it sees you. The camera image stays on your phone.</p>
+  <button id="play">Play</button>
+</main>
+<script type="module" src="parpadeo.js?v=1"></script>
+</body>
+</html>
